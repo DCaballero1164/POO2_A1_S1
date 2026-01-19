@@ -1,4 +1,4 @@
-# 🧠 Actividad 1 - Semana 1 - Desarrollo Orientado a Objetos II
+# 🧠 Actividad 2 - Semana 2 - Desarrollo Orientado a Objetos II
 
 
 👤 Autor del proyecto
@@ -26,6 +26,16 @@ Su propósito principal es ofrecer una estructura modular que permita:
 
 - Implementar sobrecarga del método asignarRepartidor(String nombreRepartidor) para recibir directamente el nombre del repartidor asignado.
 
+- Incluir atributos adicionales en la superclase (tipoEntrega, factoresDuracion) que permiten mostrar información más completa de cada pedido.
+
+- Implementar el cálculo del tiempo de entrega mediante el método abstracto calcularTiempoEntrega(), con lógica diferenciada en cada subclase:
+
+PedidoComida: tiempo = 15 + (2 × km)
+
+PedidoEncomienda: tiempo = 20 + (1.5 × km) (redondeado)
+
+PedidoExpress: tiempo = 10 (+5 si la distancia > 5 km)
+
 - Separar responsabilidades en paquetes bien definidos (app, model), siguiendo la convención de dominio invertido (cl.speedfast).
 
 
@@ -39,9 +49,9 @@ El proyecto está organizado en paquetes siguiendo la convención de dominio inv
 │
 ├── 📂 model/                    # Definición de Objetos de Dominio.
 │   ├── Pedido.java              # Superclase base con métodos genéricos y sobrecargados.
-│   ├── PedidoComida.java        # Subclase que sobrescribe asignarRepartidor() con lógica de mochila térmica.
-│   ├── PedidoEncomienda.java    # Subclase que sobrescribe asignarRepartidor() con validación de peso y embalaje.
-│   ├── PedidoExpress.java       # Subclase que sobrescribe asignarRepartidor() con lógica de cercanía y disponibilidad.
+│   ├── PedidoComida.java        # Subclase que sobrescribe asignarRepartidor() con lógica de mochila térmica y calcula tiempo según distancia.
+│   ├── PedidoEncomienda.java    # Subclase que sobrescribe asignarRepartidor() con validación de peso/embalaje y calcula tiempo con redondeo.
+│   ├── PedidoExpress.java       # Subclase que sobrescribe asignarRepartidor() con lógica de cercanía y disponibilidad ademas calcula tiempo con recargo > 5 km.
 ```
 
 
@@ -49,7 +59,7 @@ El proyecto está organizado en paquetes siguiendo la convención de dominio inv
 Clonar el repositorio desde GitHub:
 
 Opcion 1:
- git clone https://github.com/DCaballero1164/POO2_A1_S1.git
+ git clone https://github.com/DCaballero1164/POO2_A2_S2.git
 
 Opcion2:
  Archivo .jar en carpeta en main de GitHub -> Ruta: out/artifacts/SpeedFast_jar/SpeedFast.jar
@@ -60,4 +70,4 @@ Ejecutar el archivo Main.java desde el package ui.
 
 Visualizar los resultados en la consola.
 
-📌 Repositorio GitHub: https://github.com/DCaballero1164/POO2_A1_S1.git 📅 Fecha de entrega: [12/01/2026]
+📌 Repositorio GitHub: https://github.com/DCaballero1164/POO2_A1_S1.git 📅 Fecha de entrega: [19/01/2026]

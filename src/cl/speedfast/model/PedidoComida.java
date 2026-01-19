@@ -2,16 +2,57 @@ package cl.speedfast.model;
 
 //Caso Restaurante
 public class PedidoComida extends Pedido {
-    //No hay variables extras a definir
+    //variables extras a definir
+    private int tiempoEntrega;
+    private String tipoEntrega;
+    private String factoresAfectanEntrega;
 
     //Constructor
-    public PedidoComida(int idPedido, String direccionEntrega) {
-        super(idPedido, direccionEntrega, "Comida");
+    public PedidoComida(int idPedido, String direccionEntrega, double distanciaKm) {
+        super(idPedido, direccionEntrega, distanciaKm);
+        this.tiempoEntrega = calcularTiempoEntrega();
+        this.tipoEntrega = "Comida";
+        this.factoresAfectanEntrega = "15 min + 2 min por cada kilómetro.";
+    }
+
+    //Getter
+    public int getTiempoEntrega() {
+        return tiempoEntrega;
+    }
+
+    public String getTipoEntrega() {
+        return tipoEntrega;
+    }
+
+    public String getFactoresAfectanEntrega() {
+        return factoresAfectanEntrega;
+    }
+
+    //Setter
+    public void setTiempoEntrega(int tiempoEntrega) {
+        this.tiempoEntrega = tiempoEntrega;
+    }
+
+    public void setTipoEntrega(String tipoEntrega) {
+        this.tipoEntrega = tipoEntrega;
+    }
+
+    public void setFactoresAfectanEntrega(String factoresAfectanEntrega) {
+        this.factoresAfectanEntrega = factoresAfectanEntrega;
+    }
+
+    //Metodo para calcular el tiempo de entrega (heredado de la clase Pedido)
+    @Override
+    public int calcularTiempoEntrega() {
+        int tiempoBase = 15;
+        int tiempoPorKm = (int)(2 * distanciaKm);
+        int tiempoTotal = tiempoBase + tiempoPorKm;
+        return tiempoTotal;
     }
 
     @Override
     public void asignarRepartidor() {
-        System.out.println("[Pedido "+getTipoPedido()+ "#" + getIdPedido() + "]");
+        System.out.println("[Pedido "+ getDistanciaKm()+ "#" + getIdPedido() + "]");
         System.out.println("Dirección: " + getDireccionEntrega());
         System.out.println("Asignando repartidor...");
         System.out.println("→ Verificando mochila térmica... OK");

@@ -1,17 +1,17 @@
 package cl.speedfast.model;
 
-public class Pedido {
+public abstract class Pedido {
 
     //Definicion de variables
     private int idPedido;
     private String direccionEntrega;
-    private String tipoPedido;
+    double distanciaKm;
 
     //Constructor de la clase Pedido
-    public Pedido(int idPedido, String direccionEntrega, String tipoPedido) {
+    public Pedido(int idPedido, String direccionEntrega, double distanciaKm) {
         this.idPedido = idPedido;
         this.direccionEntrega = direccionEntrega;
-        this.tipoPedido = tipoPedido;
+        this.distanciaKm = distanciaKm;
     }
 
     //Getters
@@ -23,9 +23,43 @@ public class Pedido {
         return direccionEntrega;
     }
 
-    public String getTipoPedido() {
-        return tipoPedido;
+    public double getDistanciaKm() {
+        return distanciaKm;
     }
+
+    //Setter
+    public void setIdPedido(int idPedido) {
+        this.idPedido = idPedido;
+    }
+
+    public void setDireccionEntrega(String direccionEntrega) {
+        this.direccionEntrega = direccionEntrega;
+    }
+
+    public void setDistanciaKm(double distanciaKm) {
+        this.distanciaKm = distanciaKm;
+    }
+
+    // Obligamos a los hijos a definir su nombre y sus reglas antes de mostrar resumen
+    public abstract String getTipoEntrega();       // Ej: "Pedido de Comida"
+    public abstract String getFactoresAfectanEntrega();   // Ej: "15 min base + 2 min/km"
+
+    //Metodo que muestra el resumen basico del pedido
+    public void MostrarResumen() {
+        System.out.println("===========================================================================");
+        System.out.println("              ...::: Resumen del pedido: " + idPedido + " :::...");
+        System.out.println("---------------------------------------------------------------------------");
+        System.out.println(" Tipo de Entrega: " + getTipoEntrega());
+        System.out.println(" Dirección:       " + direccionEntrega);
+        System.out.println(" Distancia:       " + distanciaKm + " km");
+        System.out.println(" Factores Tiempo: " + getFactoresAfectanEntrega());
+        System.out.println("---------------------------------------------------------------------------");
+        System.out.println(" TIEMPO ESTIMADO: " + calcularTiempoEntrega() + " min");
+        System.out.println("===========================================================================\n");
+    }
+
+    //Metodo comun de subclases
+    public abstract int calcularTiempoEntrega();
 
     //Metodo para asignar repartidor
     public void asignarRepartidor(){
@@ -33,7 +67,7 @@ public class Pedido {
         System.out.println("→ Pedido asignado.");
     }
 
-    //Metodo para asignar repartidor
+    //Metodo para asignar repartidor (sobrecarga 1)
     public void asignarRepartidor(String nombre){
         System.out.println("Asignando repartidor...");
         System.out.println("→ Pedido asignado a "+nombre);
@@ -45,7 +79,7 @@ public class Pedido {
         return "Pedido{" +
                 "direccionEntrega='" + getDireccionEntrega() + '\'' +
                 ", idPedido='" + getIdPedido() + '\'' +
-                ", tipoPedido='" + getTipoPedido() + '\'' +
+                ", tipoPedido='" + getDistanciaKm() + '\'' +
                 '}';
     }
 }

@@ -2,14 +2,67 @@ package cl.speedfast.model;
 
 //Caso supermercado o farmacia
 public class PedidoExpress extends Pedido {
+    //variables extras a definir
+    private int tiempoEntrega;
+    private String tipoEntrega;
+    private String factoresAfectanEntrega;
 
-    public PedidoExpress(int idPedido, String direccionEntrega) {
-        super(idPedido, direccionEntrega, "Express");
+    //Constructor
+
+
+    public PedidoExpress(int idPedido, String direccionEntrega, double distanciaKm) {
+        super(idPedido, direccionEntrega, distanciaKm);
+        this.tiempoEntrega = calcularTiempoEntrega();
+        this.tipoEntrega = "Express";
+        this.factoresAfectanEntrega = "10 min base, pero si es > 5 km, se agregan 5 min extra.";
+    }
+
+    //Getter
+
+    public int getTiempoEntrega() {
+        return tiempoEntrega;
+    }
+
+    @Override
+    public String getTipoEntrega() {
+        return tipoEntrega;
+    }
+
+    @Override
+    public String getFactoresAfectanEntrega() {
+        return factoresAfectanEntrega;
+    }
+
+    //Setter
+
+    public void setTiempoEntrega(int tiempoEntrega) {
+        this.tiempoEntrega = tiempoEntrega;
+    }
+
+    public void setTipoEntrega(String tipoEntrega) {
+        this.tipoEntrega = tipoEntrega;
+    }
+
+    public void setFactoresAfectanEntrega(String factoresAfectanEntrega) {
+        this.factoresAfectanEntrega = factoresAfectanEntrega;
+    }
+
+    //Metodo para calcular el tiempo de entrega (heredado de la clase Pedido)
+    @Override
+    public int calcularTiempoEntrega() {
+        int tiempoBase = 10;
+        int tiempoExtra = 0;
+
+        if (distanciaKm > 5) {
+            tiempoExtra = 5;
+        }
+        int tiempoTotal = tiempoBase + tiempoExtra;
+        return tiempoTotal;
     }
 
     @Override
     public void asignarRepartidor() {
-        System.out.println("[Pedido "+getTipoPedido()+ "#" + getIdPedido() + "]");
+        System.out.println("[Pedido "+ getDistanciaKm()+ "#" + getIdPedido() + "]");
         System.out.println("Dirección: " + getDireccionEntrega());
         System.out.println("Asignando repartidor...");
         System.out.println("→ Repartidor más cercano con disponibilidad inmediata encontrado.");
