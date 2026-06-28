@@ -1,7 +1,7 @@
-# 🧠 Actividad 2 - Semana 2 - Desarrollo Orientado a Objetos II
+# 🧠 A2 - Semana 2 - Desarrollo Orientado a Objetos II
 
 
-👤 Autor del proyecto
+👤
 
 Nombre completo: Daniel Francisco Caballero Salas
 
